@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Add Placement</title>
+    <style>
+      body {
+        font-family: Segoe UI;
+        background: #f4f6fb;
+      }
+      .box {
+        max-width: 700px;
+        margin: auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+      }
+      button {
+        background: #4f46e5;
+        color: white;
+        padding: 10px;
+        border: none;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="box">
+      <h2>Add Placement / Internship</h2>
+
+      <form method="post">
+        {% csrf_token %}
+        <input name="title" placeholder="Job Title" required />
+        <input name="company" placeholder="Company Name" required />
+
+        <select name="type">
+          <option>Placement</option>
+          <option>Internship</option>
+        </select>
+
+        <input name="location" placeholder="Location" />
+        <input name="stipend" placeholder="Salary / Stipend" />
+        <textarea name="eligibility" placeholder="Eligibility"></textarea>
+        <textarea name="description" placeholder="Description"></textarea>
+        <input name="apply_link" placeholder="Apply Link" />
+        <input type="date" name="last_date" required />
+        <label>
+          <input type="checkbox" name="is_active" checked />
+          Active (Visible to students)
+        </label>
+
+        <button>Add</button>
+      </form>
+    </div>
+  </body>
+</html>

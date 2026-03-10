@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Campus Chatbot</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #1e1e1e;
+        color: white;
+      }
+      .chatbox {
+        width: 400px;
+        margin: 50px auto;
+        background: #2c2f38;
+        padding: 15px;
+        border-radius: 10px;
+      }
+      .msg {
+        margin: 8px 0;
+        padding: 8px;
+        border-radius: 8px;
+      }
+      .user {
+        background: #34495e;
+        text-align: right;
+      }
+      .bot {
+        background: #1abc9c;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="chatbox">
+      <div id="messages"></div>
+      <input id="input" placeholder="Ask something..." style="width: 75%" />
+      <button onclick="send()">Send</button>
+    </div>
+
+    <script>
+      function send() {
+        let msg = document.getElementById("input").value;
+        if (!msg.trim()) return;
+
+        document.getElementById("messages").innerHTML +=
+          `<div class="msg user">${msg}</div>`;
+
+        fetch("/chatbot/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}",
+          },
+          body: JSON.stringify({ message: msg }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            document.getElementById("messages").innerHTML +=
+              `<div class="msg bot">${data.response}</div>`;
+          });
+
+        document.getElementById("input").value = "";
+      }
+    </script>
+  </body>
+</html>

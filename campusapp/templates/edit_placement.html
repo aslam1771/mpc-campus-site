@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Edit Placement / Internship</title>
+
+    <style>
+      body {
+        background: #f4f6fb;
+        padding: 30px;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: auto;
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        margin-top: 14px;
+        font-weight: 600;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        margin-top: 6px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .actions {
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .btn {
+        padding: 10px 18px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .save {
+        background: #4f46e5;
+        color: #fff;
+      }
+
+      .cancel {
+        background: #e5e7eb;
+        color: #374151;
+      }
+    </style>
+  </head>
+
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="container">
+      <h2>✏ Edit Placement / Internship</h2>
+
+      <form method="post">
+        {% csrf_token %}
+
+        <label>Title</label>
+        <input
+          type="text"
+          name="title"
+          value="{{ placement.title }}"
+          required
+        />
+
+        <label>Company Name</label>
+        <input
+          type="text"
+          name="company_name"
+          value="{{ placement.company_name }}"
+          required
+        />
+
+        <div class="row">
+          <div>
+            <label>Type</label>
+            <select name="type">
+              <option
+                value="Placement"
+                {%
+                if
+                placement.type=""
+                ="Placement"
+                %}selected{%
+                endif
+                %}
+              >
+                Placement
+              </option>
+              <option
+                value="Internship"
+                {%
+                if
+                placement.type=""
+                ="Internship"
+                %}selected{%
+                endif
+                %}
+              >
+                Internship
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label>Last Date</label>
+            <input
+              type="date"
+              name="last_date"
+              value="{{ placement.last_date|date:'Y-m-d' }}"
+              required
+            />
+          </div>
+        </div>
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ placement.location }}" />
+
+        <label>Eligibility</label>
+        <input
+          type="text"
+          name="eligibility"
+          value="{{ placement.eligibility }}"
+        />
+
+        <label>Description</label>
+        <textarea name="description">{{ placement.description }}</textarea>
+
+        <label>Apply Link</label>
+        <input
+          type="url"
+          name="apply_link"
+          value="{{ placement.apply_link }}"
+        />
+
+        <!-- ✅ is_active checkbox -->
+        <label style="margin-top: 15px">
+          <input
+            type="checkbox"
+            name="is_active"
+            {%
+            if
+            placement.is_active
+            %}checked{%
+            endif
+            %}
+          />
+          Active (Visible to Students)
+        </label>
+
+        <div class="actions">
+          <a href="{% url 'admin_placements' %}" class="btn cancel">Cancel</a>
+          <button type="submit" class="btn save">Update</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

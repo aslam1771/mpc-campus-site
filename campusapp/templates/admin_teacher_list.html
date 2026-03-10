@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Approval Panel</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .header {
+        background: white;
+        padding: 25px 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 5px solid #667eea;
+      }
+
+      .header h1 {
+        color: #333;
+        font-size: 28px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .header h1 i {
+        color: #667eea;
+        font-size: 32px;
+      }
+
+      .stats {
+        display: flex;
+        gap: 20px;
+      }
+
+      .stat-box {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        text-align: center;
+        min-width: 150px;
+      }
+
+      .stat-box h3 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .stat-box p {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .table-container {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px;
+      }
+
+      thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      th {
+        padding: 20px 15px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      th i {
+        margin-right: 8px;
+      }
+
+      tbody tr {
+        border-bottom: 1px solid #f0f0f0;
+        transition: all 0.3s;
+      }
+
+      tbody tr:hover {
+        background: #f8f9ff;
+        transform: translateY(-2px);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      td {
+        padding: 20px 15px;
+        color: #555;
+        font-size: 15px;
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .status-pending {
+        background: rgba(255, 193, 7, 0.15);
+        color: #ff9800;
+        border: 1px solid rgba(255, 193, 7, 0.3);
+      }
+
+      .status-approved {
+        background: rgba(76, 175, 80, 0.15);
+        color: #4caf50;
+        border: 1px solid rgba(76, 175, 80, 0.3);
+      }
+
+      .status-rejected {
+        background: rgba(244, 67, 54, 0.15);
+        color: #f44336;
+        border: 1px solid rgba(244, 67, 54, 0.3);
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-approve {
+        background: linear-gradient(135deg, #4caf50, #2e7d32);
+        color: white;
+      }
+
+      .btn-reject {
+        background: linear-gradient(135deg, #f44336, #c62828);
+        color: white;
+      }
+
+      .btn-view {
+        background: #e3f2fd;
+        color: #2196f3;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .no-data {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+      }
+
+      .no-data i {
+        font-size: 48px;
+        color: #ddd;
+        margin-bottom: 20px;
+      }
+
+      .no-data h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #888;
+      }
+
+      .filters {
+        background: white;
+        padding: 20px 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 25px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .filter-group label {
+        font-weight: 600;
+        color: #555;
+      }
+
+      .filter-group select,
+      .filter-group input {
+        padding: 10px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        min-width: 150px;
+      }
+
+      .filter-group select:focus,
+      .filter-group input:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .btn-filter {
+        background: #667eea;
+        color: white;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-clear {
+        background: #f5f5f5;
+        color: #666;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Responsive */
+      @media (max-width: 992px) {
+        .header {
+          flex-direction: column;
+          gap: 20px;
+          text-align: center;
+        }
+
+        .stats {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 15px;
+        }
+
+        .filters {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .filter-group {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+        }
+      }
+
+      .teacher-avatar {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        margin-right: 10px;
+      }
+
+      .teacher-info {
+        display: flex;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="container">
+      <div class="header">
+        <h1><i class="fas fa-user-check"></i> Teacher Approval Panel</h1>
+        <div class="stats">
+          <div class="stat-box">
+            <h3>{{ teachers|length }}</h3>
+            <p>Total Teachers</p>
+          </div>
+          <div class="stat-box">
+            <h3>{{ pending_count }}</h3>
+            <p>Pending Approval</p>
+          </div>
+          <div class="stat-box">
+            <h3>{{ approved_count }}</h3>
+            <p>Approved</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label><i class="fas fa-filter"></i> Status:</label>
+          <select id="statusFilter">
+            <option value="all">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label><i class="fas fa-search"></i> Search:</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search teachers..."
+          />
+        </div>
+       <div class="filter-group">
+  <label><i class="fas fa-building"></i> Department:</label>
+  <select id="departmentFilter">
+    <option value="all">All Departments</option>
+    {% for dept in departments %}
+      <option value="{{ dept.name }}">{{ dept.name }}</option>
+    {% endfor %}
+  </select>
+</div>
+        <button class="btn-filter" onclick="applyFilters()">
+          <i class="fas fa-check"></i> Apply Filters
+        </button>
+        <button class="btn-clear" onclick="clearFilters()">
+          <i class="fas fa-times"></i> Clear All
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table id="teachersTable">
+          <thead>
+            <tr>
+              <th><i class="fas fa-user"></i> Name</th>
+              <th><i class="fas fa-envelope"></i> Email</th>
+              <th><i class="fas fa-building"></i> Department</th>
+              <th><i class="fas fa-info-circle"></i> Status</th>
+              <th><i class="fas fa-cogs"></i> Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in teachers %}
+            <tr>
+              <td>
+                <div class="teacher-info">
+                  <div class="teacher-avatar">{{ t.name|first|upper }}</div>
+                  <div>
+                    <strong>{{ t.name }}</strong><br />
+                    <small style="color: #888">ID: {{ t.id }}</small>
+                  </div>
+                </div>
+              </td>
+              <td>{{ t.email }}</td>
+              <td>{{ t.department }}</td>
+              <td>
+                {% if t.status == 'Pending' %}
+                <span class="status-badge status-pending">
+                  <i class="fas fa-clock"></i> {{ t.status }}
+                </span>
+                {% elif t.status == 'Approved' %}
+                <span class="status-badge status-approved">
+                  <i class="fas fa-check-circle"></i> {{ t.status }}
+                </span>
+                {% elif t.status == 'Rejected' %}
+                <span class="status-badge status-rejected">
+                  <i class="fas fa-times-circle"></i> {{ t.status }}
+                </span>
+                {% else %}
+                <span class="status-badge">{{ t.status }}</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="action-buttons">
+                  {% if t.status == 'Pending' %}
+                  <a
+                    href="{% url 'approve_teacher' t.id %}"
+                    class="btn btn-approve"
+                  >
+                    <i class="fas fa-check"></i> Approve
+                  </a>
+                  <a
+                    href="{% url 'reject_teacher' t.id %}"
+                    class="btn btn-reject"
+                  >
+                    <i class="fas fa-times"></i> Reject
+                  </a>
+                  {% else %}
+                 
+                  <span style="color: #999; font-style: italic; padding: 8px 0">
+                    Action completed
+                  </span>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5">
+                <div class="no-data">
+                  <i class="fas fa-user-slash"></i>
+                  <h3>No Teachers Found</h3>
+                  <p>There are no teacher records to display at the moment.</p>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div
+        style="text-align: center; color: #666; font-size: 14px; padding: 20px"
+      >
+        <p>
+          <i class="fas fa-info-circle"></i> Showing {{ teachers|length }}
+          teacher records
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // Filter functionality
+      function applyFilters() {
+        const statusFilter = document.getElementById("statusFilter").value;
+        const searchInput = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const departmentFilter =
+          document.getElementById("departmentFilter").value;
+
+        const rows = document.querySelectorAll("#teachersTable tbody tr");
+
+        rows.forEach((row) => {
+          let showRow = true;
+          const status = row.querySelector(".status-badge").textContent.trim();
+          const name = row
+            .querySelector("td:nth-child(1)")
+            .textContent.toLowerCase();
+          const email = row
+            .querySelector("td:nth-child(2)")
+            .textContent.toLowerCase();
+          const department = row
+  .querySelector("td:nth-child(3)")
+  .textContent.trim()
+  .toLowerCase();
+          // Apply status filter
+          if (statusFilter !== "all" && !status.includes(statusFilter)) {
+            showRow = false;
+          }
+
+          // Apply search filter
+          if (
+            searchInput &&
+            !name.includes(searchInput) &&
+            !email.includes(searchInput)
+          ) {
+            showRow = false;
+          }
+// Apply department filter
+if (
+  departmentFilter !== "all" &&
+  department !== departmentFilter.trim().toLowerCase()
+) {
+  showRow = false;
+}
+
+          row.style.display = showRow ? "" : "none";
+        });
+
+        // Update count
+        const visibleRows = document.querySelectorAll(
+          '#teachersTable tbody tr[style=""]',
+        );
+        const countElement = document.querySelector(
+          'p[style*="text-align: center"]',
+        );
+        if (countElement) {
+          countElement.innerHTML = `<i class="fas fa-info-circle"></i> Showing ${visibleRows.length} teacher records`;
+        }
+      }
+
+      function clearFilters() {
+        document.getElementById("statusFilter").value = "all";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("departmentFilter").value = "all";
+
+        const rows = document.querySelectorAll("#teachersTable tbody tr");
+        rows.forEach((row) => {
+          row.style.display = "";
+        });
+
+        // Reset count
+        const countElement = document.querySelector(
+          'p[style*="text-align: center"]',
+        );
+        if (countElement) {
+          countElement.innerHTML = `<i class="fas fa-info-circle"></i> Showing {{ teachers|length }} teacher records`;
+        }
+      }
+
+      // Confirmation for approve/reject actions
+      document
+        .querySelectorAll(".btn-approve, .btn-reject")
+        .forEach((button) => {
+          button.addEventListener("click", function (e) {
+            const action = this.classList.contains("btn-approve")
+              ? "approve"
+              : "reject";
+            const teacherName = this.closest("tr").querySelector(
+              "td:nth-child(1) strong",
+            ).textContent;
+
+            if (
+              !confirm(`Are you sure you want to ${action} ${teacherName}?`)
+            ) {
+              e.preventDefault();
+            }
+          });
+        });
+
+      // Real-time search
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", applyFilters);
+
+      // Auto-apply filters when dropdown changes
+      document
+        .getElementById("statusFilter")
+        .addEventListener("change", applyFilters);
+      document
+        .getElementById("departmentFilter")
+        .addEventListener("change", applyFilters);
+
+      // Initialize with filters applied
+      document.addEventListener("DOMContentLoaded", applyFilters);
+    </script>
+  </body>
+</html>

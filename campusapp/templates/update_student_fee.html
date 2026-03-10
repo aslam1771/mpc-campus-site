@@ -1,0 +1,210 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Update Fee Status</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #4e73df, #1cc88a);
+        margin: 0;
+        padding: 0;
+      }
+
+      .wrapper {
+        max-width: 550px;
+        margin: 80px auto;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+      }
+
+      .info-box {
+        background: #f8f9fc;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        border-left: 5px solid #4e73df;
+      }
+
+      .info-box p {
+        margin: 8px 0;
+        font-size: 14px;
+      }
+
+      .info-box strong {
+        color: #4e73df;
+      }
+
+      label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+
+      select:focus {
+        outline: none;
+        border-color: #4e73df;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #4e73df;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #2e59d9;
+      }
+
+      .back-link {
+        text-align: center;
+        margin-top: 18px;
+      }
+
+      .back-link a {
+        text-decoration: none;
+        color: #4e73df;
+        font-size: 14px;
+      }
+
+      .back-link a:hover {
+        text-decoration: underline;
+      }
+
+      .message {
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+
+      .success {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      @media (max-width: 600px) {
+        .wrapper {
+          margin: 40px 15px;
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+
+    <div class="wrapper">
+      <h2>💰 Update Fee Status</h2>
+
+      <!-- Django Messages -->
+      {% if messages %} {% for message in messages %}
+      <div class="message {{ message.tags }}">{{ message }}</div>
+      {% endfor %} {% endif %}
+
+      <div class="info-box">
+        <p><strong>Student:</strong> {{ student_fee.student.name }}</p>
+        <p>
+          <strong>Batch:</strong> {{ student_fee.student.batch.batch_name }}
+        </p>
+        <p><strong>Fee Type:</strong> {{ student_fee.batch_fee.fee_type }}</p>
+        <p><strong>Amount:</strong> ₹{{ student_fee.batch_fee.amount }}</p>
+        <p><strong>Current Status:</strong> {{ student_fee.status }}</p>
+      </div>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <label>Select New Status</label>
+        <select name="status" required>
+          <option
+            value="Pending"
+            {%
+            if
+            student_fee.status=""
+            ="Pending"
+            %}selected{%
+            endif
+            %}
+          >
+            Pending
+          </option>
+          <option
+            value="Paid"
+            {%
+            if
+            student_fee.status=""
+            ="Paid"
+            %}selected{%
+            endif
+            %}
+          >
+            Paid
+          </option>
+        </select>
+
+        <button type="submit">Update Status</button>
+      </form>
+
+      <div class="back-link">
+        <a href="{% url 'admin_student_fees' %}">⬅ Back to Student Fee List</a>
+      </div>
+    </div>
+  </body>
+</html>

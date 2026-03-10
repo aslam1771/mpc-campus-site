@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Activity Points</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f4f6fb;
+        padding: 30px;
+      }
+
+      h2,
+      h3 {
+        text-align: center;
+      }
+
+      .total {
+        font-size: 22px;
+        font-weight: bold;
+        color: #1f2937;
+        margin-bottom: 20px;
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+
+      .category-card {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: white;
+        padding: 18px;
+        border-radius: 14px;
+        text-align: center;
+      }
+
+      table {
+        width: 100%;
+        background: white;
+        border-radius: 14px;
+        border-collapse: collapse;
+        overflow: hidden;
+      }
+
+      th {
+        background: #111827;
+        color: white;
+        padding: 12px;
+      }
+
+      td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #e5e7eb;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <h2>My Activity Points</h2>
+
+    <div class="total">Total Points: {{ total_points }}</div>
+
+    <h3>Category-wise Points</h3>
+    <div class="category-grid">
+      {% for c in category_totals %}
+      <div class="category-card">
+        <div>{{ c.category__name }}</div>
+        <div style="font-size: 26px; font-weight: bold">{{ c.total }}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <table>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Points</th>
+      </tr>
+
+      {% for a in activities %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ a.title }}</td>
+        <td>{{ a.category.name }}</td>
+        <td>{{ a.activity_date }}</td>
+        <td>{{ a.points }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5">No activities yet</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

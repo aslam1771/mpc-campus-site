@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Monthly Attendance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        margin: 0;
+        background: #f1f5f9;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #1e293b;
+      }
+
+      form {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-bottom: 25px;
+      }
+
+      select,
+      button {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        font-size: 14px;
+      }
+
+      button {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #2563eb;
+        color: #fff;
+        padding: 12px;
+        text-align: left;
+      }
+
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      tr:hover {
+        background: #f8fafc;
+      }
+
+      .low {
+        color: #dc2626;
+        font-weight: 600;
+      }
+
+      .good {
+        color: #16a34a;
+        font-weight: 600;
+      }
+
+      .center {
+        text-align: center;
+        color: #6b7280;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="container">
+      <h2>Monthly Attendance</h2>
+
+      <form method="get">
+        <select name="month">
+          {% for m in "123456789101112"|make_list %}
+          <option
+            value="{{ forloop.counter }}"
+            {%
+            if
+            month=""
+            ="forloop.counter"
+            %}selected{%
+            endif
+            %}
+          >
+            {{ forloop.counter }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <select name="year">
+          <option value="{{ year }}">{{ year }}</option>
+        </select>
+
+        <button type="submit">View</button>
+      </form>
+
+      <table>
+        <tr>
+          <th>Subject</th>
+          <th>Present</th>
+          <th>Total</th>
+          <th>Percentage</th>
+        </tr>
+
+        {% for r in result %}
+        <tr>
+          <td>{{ r.subject }}</td>
+          <td>{{ r.present }}</td>
+          <td>{{ r.total }}</td>
+          <td class="{% if r.percentage < 75 %}low{% else %}good{% endif %}">
+            {{ r.percentage }}%
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="center">No attendance data</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% for r in result %} {% if r.percentage < 75 %}
+      <p style="color: #dc2626; font-weight: 600; text-align: center">
+        ⚠️ Warning: Attendance below 75% in {{ r.subject }}
+      </p>
+      {% endif %} {% endfor %}
+    </div>
+  </body>
+</html>

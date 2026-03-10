@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Published Internal Exams</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: #f4f6fb;
+        padding: 30px;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #1f2937;
+      }
+
+      table {
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+        border-collapse: collapse;
+        background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      th {
+        background: #4f46e5;
+        color: white;
+        padding: 14px;
+        text-align: left;
+        font-size: 15px;
+      }
+
+      td {
+        padding: 14px;
+        border-bottom: 1px solid #e5e7eb;
+        color: #374151;
+        font-size: 14px;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr:hover {
+        background: #f9fafb;
+      }
+
+      .action-btn {
+        text-decoration: none;
+        padding: 8px 14px;
+        background: #10b981;
+        color: white;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        transition: background 0.2s ease;
+      }
+
+      .action-btn:hover {
+        background: #059669;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 30px;
+        color: #6b7280;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <h2>📄 Published Internal Exams</h2>
+
+    <table>
+      <tr>
+        <th>Exam Name</th>
+        <th>Subject</th>
+        <th>Batch</th>
+        <th>Actions</th>
+      </tr>
+
+      {% if exams %} {% for exam in exams %}
+      <tr>
+        <td>{{ exam.exam_name }}</td>
+        <td>{{ exam.subject.name }}</td>
+        <td>{{ exam.batch.batch_name }}</td>
+        <td>
+          <!-- EXPORT TO EXCEL -->
+          <a
+            class="action-btn"
+            href="{% url 'export_internal_excel' exam.id %}"
+          >
+            Export Excel
+          </a>
+        </td>
+      </tr>
+      {% endfor %} {% else %}
+      <tr>
+        <td colspan="4" class="empty">No internal exams published yet</td>
+      </tr>
+      {% endif %}
+    </table>
+  </body>
+</html>

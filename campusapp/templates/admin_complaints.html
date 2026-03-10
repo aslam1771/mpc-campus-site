@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+  <head>
+    <title>All Complaints</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: #f4f6fb;
+        margin: 0;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: auto;
+      }
+
+      h2 {
+        margin-bottom: 25px;
+        color: #1f2937;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #111827;
+        color: white;
+        padding: 14px;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      td {
+        padding: 14px;
+        text-align: center;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      tr:hover {
+        background: #f9fafb;
+      }
+
+      .badge {
+        background: #4f46e5;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .description {
+        text-align: left;
+        max-width: 300px;
+        word-wrap: break-word;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 20px;
+        color: #6b7280;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        background: #4f46e5;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #4338ca;
+      }
+
+      @media (max-width: 768px) {
+        table,
+        th,
+        td {
+          font-size: 13px;
+        }
+        .description {
+          max-width: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+
+    <div class="container">
+      <div class="top-bar">
+        <h2>📢 All Complaints</h2>
+        <a href="{% url 'adminhome' %}" class="btn">⬅ Back to Dashboard</a>
+      </div>
+
+      <div class="card">
+        <table>
+          <tr>
+            <th>#</th>
+            <th>Batch</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Date</th>
+          </tr>
+
+          {% for complaint in complaints %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+
+            <td>
+              <span class="badge"> {{ complaint.batch.batch_name }} </span>
+            </td>
+
+            <td>{{ complaint.title }}</td>
+
+            <td class="description">{{ complaint.description }}</td>
+
+            <td>{{ complaint.created_at|date:"d M Y" }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" class="empty">No complaints submitted yet.</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

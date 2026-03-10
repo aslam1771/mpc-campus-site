@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leave Requests - {{ batch.batch_name }}</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: #f3f4f6;
+        color: #1f2937;
+        padding: 20px 15px;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+
+      .table-wrapper {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+
+      th,
+      td {
+        padding: 14px 12px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #111827;
+        color: white;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 0.85rem;
+      }
+
+      td {
+        border-bottom: 1px solid #e5e7eb;
+        color: #374151;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f9fafb;
+      }
+
+      tr:hover {
+        background-color: #f1f5f9;
+        transition: background-color 0.12s;
+      }
+
+      .no-data {
+        text-align: center;
+        color: #6b7280;
+        font-style: italic;
+        padding: 2.5rem 1rem !important;
+        font-size: 1.05rem;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        h2 {
+          font-size: 1.5rem;
+        }
+
+        th,
+        td {
+          padding: 12px 8px;
+          font-size: 0.9rem;
+        }
+
+        .table-wrapper {
+          font-size: 0.92rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        table {
+          font-size: 0.88rem;
+        }
+
+        th,
+        td {
+          padding: 10px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+
+    <div class="container">
+      <h2>Leave Requests - {{ batch.batch_name }}</h2>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Total Days</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for leave in leaves %}
+            <tr>
+              <td>{{ leave.student.name }}</td>
+              <td>{{ leave.from_date }}</td>
+              <td>{{ leave.to_date }}</td>
+              <td style="text-align: center">{{ leave.total_days }}</td>
+              <td>{{ leave.reason }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="no-data">No leave requests found</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

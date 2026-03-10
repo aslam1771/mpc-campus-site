@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Attendance Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        margin: 0;
+        background: #ecfeff;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #0f172a;
+      }
+
+      form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      select,
+      button {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        font-size: 14px;
+      }
+
+      button {
+        background: #0ea5e9;
+        color: white;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #0ea5e9;
+        color: white;
+        padding: 12px;
+        text-align: left;
+      }
+
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      tr:hover {
+        background: #f8fafc;
+      }
+
+      .danger {
+        color: #dc2626;
+        font-weight: 600;
+      }
+
+      .safe {
+        color: #16a34a;
+        font-weight: 600;
+      }
+
+      .center {
+        text-align: center;
+        color: #64748b;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="container">
+      <h2>Monthly Attendance Report</h2>
+
+      <form method="get">
+        <select name="batch" required>
+          <option value="">Select Batch</option>
+          {% for b in batches %}
+          <option value="{{ b.id }}">{{ b.batch_name }}</option>
+          {% endfor %}
+        </select>
+
+        <select name="subject" required>
+          <option value="">Select Subject</option>
+          {% for s in subjects %}
+          <option value="{{ s.id }}">{{ s.name }}</option>
+          {% endfor %}
+        </select>
+
+        <select name="month">
+          {% for m in "123456789101112"|make_list %}
+          <option
+            value="{{ forloop.counter }}"
+            {%
+            if
+            month=""
+            ="forloop.counter"
+            %}selected{%
+            endif
+            %}
+          >
+            {{ forloop.counter }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <select name="year">
+          <option value="{{ year }}">{{ year }}</option>
+        </select>
+
+        <button type="submit">Generate</button>
+      </form>
+
+      <table>
+        <tr>
+          <th>Student</th>
+          <th>Present</th>
+          <th>Total</th>
+          <th>Percentage</th>
+        </tr>
+
+        {% for r in report %}
+        <tr>
+          <td>{{ r.student }}</td>
+          <td>{{ r.present }}</td>
+          <td>{{ r.total }}</td>
+          <td class="{% if r.warning %}danger{% else %}safe{% endif %}">
+            {{ r.percentage }}% {% if r.warning %} ⚠️ Low Attendance {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="center">No data available</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% if report %}
+      <a
+        href="{% url 'export_attendance_excel' %}?batch={{ request.GET.batch }}&subject={{ request.GET.subject }}&month={{ month }}&year={{ year }}"
+        style="
+          display: inline-block;
+          margin-top: 20px;
+          padding: 12px 18px;
+          background: #16a34a;
+          color: white;
+          border-radius: 8px;
+          font-weight: 600;
+          text-decoration: none;
+        "
+      >
+        📥 Export to Excel
+      </a>
+      {% endif %}
+    </div>
+  </body>
+</html>

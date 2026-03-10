@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Students – {{ batch.batch_name }}</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f4f6fb;
+        padding: 30px;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      table {
+        width: 100%;
+        background: white;
+        border-radius: 14px;
+        border-collapse: collapse;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      th {
+        background: #4f46e5;
+        color: white;
+        padding: 14px;
+      }
+
+      td {
+        padding: 14px;
+        text-align: center;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .btn {
+        background: #10b981;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .btn:hover {
+        background: #059669;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <h2>Students – {{ batch.batch_name }}</h2>
+
+    <table>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Action</th>
+      </tr>
+
+      {% for s in students %}
+      <tr>
+        <td>{{ s.roll_no }}</td>
+        <td>{{ s.name }}</td>
+        <td>
+          <a class="btn" href="{% url 'add_activity_points' s.id %}">
+            Add / View Points
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

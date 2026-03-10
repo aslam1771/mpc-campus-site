@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Attendance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(120deg, #e0e7ff, #f8fafc);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .container {
+        background: #ffffff;
+        width: 100%;
+        max-width: 700px;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #1f2937;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      table th {
+        background: #2563eb;
+        color: #ffffff;
+        padding: 12px;
+        text-align: left;
+      }
+
+      table td {
+        padding: 12px;
+        border-bottom: 1px solid #e5e7eb;
+        color: #374151;
+      }
+
+      table tr:hover {
+        background: #f8fafc;
+      }
+
+      .status-present {
+        color: #16a34a;
+        font-weight: 600;
+      }
+
+      .status-absent {
+        color: #dc2626;
+        font-weight: 600;
+      }
+
+      .status-late {
+        color: #ca8a04;
+        font-weight: 600;
+      }
+
+      .empty {
+        text-align: center;
+        color: #6b7280;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="container">
+      <h2>My Attendance</h2>
+
+      <table>
+        <tr>
+          <th>Date</th>
+          <th>Subject</th>
+          <th>Status</th>
+        </tr>
+
+        {% for r in records %}
+        <tr>
+          <td>{{ r.attendance.date }}</td>
+          <td>{{ r.attendance.timetable.subject.name }}</td>
+          <td
+            class="{% if r.status == 'Present' %}status-present {% elif r.status == 'Absent' %}status-absent {% else %}status-late {% endif %}"
+          >
+            {{ r.status }}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" class="empty">No attendance records available</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </body>
+</html>

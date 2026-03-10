@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Subject</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(120deg, #dbeafe, #f8fafc);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 450px;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #1f2937;
+      }
+
+      label {
+        font-weight: 600;
+        color: #374151;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        margin-bottom: 18px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        font-size: 15px;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      .message {
+        text-align: center;
+        color: #16a34a;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="card">
+      <h2>Add Subject</h2>
+
+      {% for message in messages %}
+      <div class="message">{{ message }}</div>
+      {% endfor %}
+
+      <form method="post">
+        {% csrf_token %}
+
+        <label>Subject Name</label>
+        <input type="text" name="name" required />
+
+        <label>Subject Code</label>
+        <input type="text" name="code" required />
+
+        <label>Department</label>
+        <select id="department" name="department" required>
+          <option value="">Select Department</option>
+          {% for d in departments %}
+          <option value="{{ d.id }}">{{ d.name }}</option>
+          {% endfor %}
+        </select>
+        <label>Batch</label>
+
+        <select id="batch" name="batch" required>
+          <option value="">Select Batch</option>
+        </select>
+        <button type="submit">Add Subject</button>
+      </form>
+    </div>
+
+    <script>
+      document
+        .getElementById("department")
+        .addEventListener("change", function () {
+          const deptId = this.value;
+          fetch(`/ajax/get-batches/?department_id=${deptId}`)
+            .then((response) => response.json())
+            .then((data) => {
+              const batchSelect = document.getElementById("batch");
+              batchSelect.innerHTML = '<option value="">Select Batch</option>';
+              data.forEach((batch) => {
+                batchSelect.innerHTML += `<option value="${batch.id}">${batch.name}</option>`;
+              });
+            });
+        });
+    </script>
+  </body>
+</html>

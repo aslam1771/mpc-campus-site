@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .login-card {
+        width: 420px;
+        background-color: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px 35px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .logo {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .logo-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #8a2be2, #4169e1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+      }
+
+      .logo-icon i {
+        color: white;
+        font-size: 32px;
+      }
+
+      .logo h1 {
+        margin-top: 10px;
+        font-size: 28px;
+        background: linear-gradient(to right, #9d4edd, #4cc9f0);
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .form-group {
+        margin-bottom: 22px;
+      }
+
+      label {
+        color: #b19cd9;
+        font-size: 14px;
+        margin-bottom: 6px;
+        display: block;
+      }
+
+      .input-with-icon {
+        position: relative;
+      }
+
+      .input-with-icon i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #8a2be2;
+      }
+
+      input {
+        width: 100%;
+        padding: 14px 14px 14px 45px;
+        border-radius: 10px;
+        border: 1px solid rgba(138, 43, 226, 0.4);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 15px;
+      }
+
+      input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #8a2be2;
+        box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.25);
+      }
+
+      .btn-login {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(to right, #8a2be2, #4169e1);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .btn-login:hover {
+        box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+      }
+
+      .hint {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 13px;
+        color: #b19cd9;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="login-card">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h1>Admin Portal</h1>
+      </div>
+
+      <!-- Django Form -->
+      <form method="POST" action="{% url 'adminsignin' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label>Username</label>
+          <div class="input-with-icon">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              name="username"
+              placeholder="Enter admin username"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-with-icon">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+
+      <div class="hint">Default credentials — <b>Admin / Admin</b></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Edit Timetable</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f4f6fb;
+        padding: 40px;
+      }
+
+      .card {
+        background: white;
+        max-width: 600px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      h2 {
+        margin-bottom: 20px;
+      }
+
+      label {
+        font-weight: 600;
+        display: block;
+        margin-top: 15px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+      }
+
+      button {
+        margin-top: 20px;
+        background: #4f46e5;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        width: 100%;
+        font-weight: 600;
+      }
+
+      button:hover {
+        background: #4338ca;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+
+    <div class="card">
+      <h2>✏ Edit Timetable</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <label>Day</label>
+        <select name="day">
+          {% for value, label in days %}
+          <option
+            value="{{ value }}"
+            {%
+            if
+            entry.day=""
+            ="value"
+            %}selected{%
+            endif
+            %}
+          >
+            {{ label }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <label>Period Number</label>
+        <input
+          type="number"
+          name="period_number"
+          value="{{ entry.period_number }}"
+        />
+
+        <label>Start Time</label>
+        <input
+          type="time"
+          name="start_time"
+          value="{{ entry.start_time|time:'H:i' }}"
+        />
+
+        <label>End Time</label>
+        <input
+          type="time"
+          name="end_time"
+          value="{{ entry.end_time|time:'H:i' }}"
+        />
+
+        <label>Subject</label>
+        <select name="subject">
+          {% for subject in subjects %}
+          <option
+            value="{{ subject.id }}"
+            {%
+            if
+            entry.subject.id=""
+            ="subject.id"
+            %}selected{%
+            endif
+            %}
+          >
+            {{ subject.name }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <label>Teacher</label>
+        <select name="teacher">
+          {% for teacher in teachers %}
+          <option
+            value="{{ teacher.id }}"
+            {%
+            if
+            entry.teacher.id=""
+            ="teacher.id"
+            %}selected{%
+            endif
+            %}
+          >
+            {{ teacher.name }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <button type="submit">Update Timetable</button>
+      </form>
+    </div>
+  </body>
+</html>

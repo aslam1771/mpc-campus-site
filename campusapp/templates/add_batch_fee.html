@@ -1,0 +1,175 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Add Batch Fee</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        margin: 0;
+        padding: 0;
+      }
+
+      .container {
+        max-width: 500px;
+        margin: 80px auto;
+        background: white;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+      }
+
+      label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      select,
+      input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+
+      select:focus,
+      input:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #667eea;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #5a67d8;
+      }
+
+      .message {
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+
+      .success {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      .back-btn {
+        text-align: center;
+        margin-top: 15px;
+      }
+
+      .back-btn a {
+        text-decoration: none;
+        color: #667eea;
+        font-size: 14px;
+      }
+
+      .back-btn a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="container">
+      <h2>💰 Add Batch Fee</h2>
+
+      <!-- Django Messages -->
+      {% if messages %} {% for message in messages %}
+      <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+        {{ message }}
+      </div>
+      {% endfor %} {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Batch</label>
+        <select name="batch" required>
+          <option value="">-- Select Batch --</option>
+          {% for batch in batches %}
+          <option value="{{ batch.id }}">{{ batch.batch_name }}</option>
+          {% endfor %}
+        </select>
+
+        <label>Fee Type</label>
+        <select name="fee_type" required>
+          <option value="">-- Select Type --</option>
+          <option value="Merit">Merit</option>
+          <option value="Management">Management</option>
+        </select>
+<label>Fee Title</label>
+<input type="text" name="fee_title" placeholder="Enter Fee Title">
+        <label>Amount (₹)</label>
+        <input
+          type="number"
+          name="amount"
+          placeholder="Enter amount"
+          required
+        />
+
+        <button type="submit">Add Fee</button>
+      </form>
+
+      <div class="back-btn">
+        <a href="{% url 'adminhome' %}">⬅ Back to Dashboard</a>
+      </div>
+    </div>
+  </body>
+</html>

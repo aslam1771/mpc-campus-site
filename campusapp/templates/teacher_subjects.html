@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Subjects</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #e6f4ff;
+        padding: 40px;
+      }
+
+      h2 {
+        margin-bottom: 25px;
+        color: #0ea5e9;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      th,
+      td {
+        padding: 14px;
+        text-align: center;
+      }
+
+      th {
+        background: #0ea5e9;
+        color: white;
+        font-weight: 600;
+      }
+
+      tr:nth-child(even) {
+        background: #f1f5f9;
+      }
+
+      tr:hover {
+        background: #e0f2fe;
+      }
+
+      /* ===== BUTTONS ===== */
+      .btn {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 4px;
+        transition: 0.3s;
+      }
+
+      .btn-blue {
+        background: #0ea5e9;
+        color: white;
+      }
+
+      .btn-blue:hover {
+        background: #0284c7;
+      }
+
+      .btn-red {
+        background: #dc2626;
+        color: white;
+      }
+
+      .btn-red:hover {
+        background: #b91c1c;
+      }
+    </style>
+  </head>
+
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <h2>My Subjects</h2>
+
+    <table>
+      <tr>
+        <th>Subject</th>
+        <th>Batch</th>
+        <th>Action</th>
+      </tr>
+
+      {% for a in assignments %}
+      <tr>
+        <td>{{ a.subject__name }}</td>
+        <td>{{ a.batch__batch_name }}</td>
+        <td>
+          <a
+            href="{% url 'add_internal_exam' a.subject__id a.batch__id %}"
+            class="btn btn-blue"
+          >
+            Add Marks
+          </a>
+
+          <a
+            href="{% url 'add_total_internal' a.subject__id a.batch__id %}"
+            class="btn btn-red"
+          >
+            Add Total Internal
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

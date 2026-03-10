@@ -1,0 +1,205 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Batch List</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f3f4f6;
+        padding: 30px;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      /* Filter Box */
+      .filter-box {
+        background: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 20px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .filter-box select,
+      .filter-box input {
+        padding: 8px 12px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      th,
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+      }
+
+      th {
+        background: #2563eb;
+        color: white;
+      }
+
+      tr:hover {
+        background: #f1f5f9;
+      }
+
+      .btn {
+        padding: 6px 12px;
+        background: #16a34a;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+      }
+
+      .btn:hover {
+        background: #15803d;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Back Button -->
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="this.style.background='#0284c7'"
+      onmouseout="this.style.background='#0ea5e9'"
+    >
+      ← Back
+    </a>
+
+    <h2>Batch List</h2>
+
+    <!-- Filters -->
+    <div class="filter-box">
+      <label><strong>Department:</strong></label>
+      <select id="departmentFilter">
+        <option value="all">All Departments</option>
+        {% for dept in departments %}
+        <option value="{{ dept.name }}">{{ dept.name }}</option>
+        {% endfor %}
+      </select>
+
+      <label><strong>Search Batch:</strong></label>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Enter batch name..."
+      />
+    </div>
+
+    <!-- Table -->
+    <table id="batchTable">
+      <tr>
+        <th>#</th>
+        <th>Batch Name</th>
+        <th>Academic Year</th>
+        <th>Department</th>
+        <th>Tutor</th>
+        <th>Teachers</th>
+        <th>Action</th>
+      </tr>
+
+      {% for batch in batches %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ batch.batch_name }}</td>
+        <td>{{ batch.academic_year }}</td>
+        <td>{{ batch.department.name }}</td>
+        <td>{{ batch.tutor.name }}</td>
+        <td>
+          {% for t in batch.teachers.all %}
+            {{ t.name }}{% if not forloop.last %}, {% endif %}
+          {% endfor %}
+        </td>
+        <td>
+          <a href="{% url 'edit_batch' batch.id %}" class="btn">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <!-- JavaScript -->
+    <script>
+      function applyFilters() {
+        const departmentFilter = document
+          .getElementById("departmentFilter")
+          .value.trim()
+          .toLowerCase();
+
+        const searchInput = document
+          .getElementById("searchInput")
+          .value.trim()
+          .toLowerCase();
+
+        const rows = document.querySelectorAll("#batchTable tr");
+
+        rows.forEach((row, index) => {
+          if (index === 0) return; // skip header row
+
+          let showRow = true;
+
+          const batchName = row.children[1].textContent
+            .trim()
+            .toLowerCase();
+
+          const department = row.children[3].textContent
+            .trim()
+            .toLowerCase();
+
+          if (
+            departmentFilter !== "all" &&
+            department !== departmentFilter
+          ) {
+            showRow = false;
+          }
+
+          if (
+            searchInput &&
+            !batchName.includes(searchInput)
+          ) {
+            showRow = false;
+          }
+
+          row.style.display = showRow ? "" : "none";
+        });
+      }
+
+      document
+        .getElementById("departmentFilter")
+        .addEventListener("change", applyFilters);
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", applyFilters);
+    </script>
+  </body>
+</html>

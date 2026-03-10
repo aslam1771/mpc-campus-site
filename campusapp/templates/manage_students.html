@@ -1,0 +1,229 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Manage Students</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #e6f4ff;
+        margin: 0;
+        padding: 40px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      h2 {
+        margin-bottom: 25px;
+        color: #0ea5e9;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+
+      th,
+      td {
+        padding: 14px;
+        text-align: center;
+      }
+
+      th {
+        background: #0ea5e9;
+        color: white;
+        font-weight: 600;
+      }
+
+      tr:nth-child(even) {
+        background: #f1f5f9;
+      }
+
+      tr:hover {
+        background: #e0f2fe;
+      }
+
+      /* ===== STATUS BADGE ===== */
+      .status {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .pending {
+        background: #facc15;
+        color: #000;
+      }
+
+      .approved {
+        background: #16a34a;
+        color: white;
+      }
+
+      .rejected {
+        background: #dc2626;
+        color: white;
+      }
+
+      /* ===== BUTTONS ===== */
+      .btn {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: none;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        margin: 2px;
+        transition: 0.3s;
+      }
+
+      .approve-btn {
+        background: #16a34a;
+        color: white;
+      }
+
+      .approve-btn:hover {
+        background: #15803d;
+      }
+
+      .reject-btn {
+        background: #dc2626;
+        color: white;
+      }
+
+      .reject-btn:hover {
+        background: #b91c1c;
+      }
+
+      .no-action {
+        font-weight: 600;
+        color: #555;
+      }
+    </style>
+  </head>
+
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="container">
+      <h2>Student Approval</h2>
+
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+          <td>{{ student.name }}</td>
+          <td>{{ student.email }}</td>
+
+          <td>
+            <span
+              class="status {% if student.status == 'Pending' %}pending {% elif student.status == 'Approved' %}approved {% elif student.status == 'Rejected' %}rejected {% endif %}"
+            >
+              {{ student.status }}
+            </span>
+          </td>
+
+          <td>
+            {% if student.status == 'Pending' %}
+            <form method="POST" style="display: inline">
+              {% csrf_token %}
+              <input type="hidden" name="student_id" value="{{ student.id }}" />
+
+              <button
+                type="submit"
+                name="action"
+                value="approve"
+                class="btn approve-btn"
+              >
+                Approve
+              </button>
+
+              <button
+                type="submit"
+                name="action"
+                value="reject"
+                class="btn reject-btn"
+              >
+                Reject
+              </button>
+            </form>
+            {% else %}
+            <span class="no-action">{{ student.status }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </body>
+</html>

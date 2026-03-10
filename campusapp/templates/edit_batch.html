@@ -1,0 +1,167 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Edit Batch</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        padding: 30px;
+      }
+      .box {
+        max-width: 600px;
+        background: white;
+        padding: 25px;
+        margin: auto;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+      }
+      .btn {
+        margin-top: 20px;
+        padding: 10px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        border-radius: 4px;
+      }
+      .msg {
+        color: green;
+        text-align: center;
+      }
+      .error {
+        color: red;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="box">
+      <h2>Edit Batch</h2>
+
+      {% if messages %} {% for message in messages %}
+      <p class="{% if message.tags %}{{ message.tags }}{% endif %}">
+        {{ message }}
+      </p>
+      {% endfor %} {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <label>Batch Name</label>
+        <input type="text" name="batch_name" value="{{ batch.batch_name }}" />
+
+        <label>Academic Year</label>
+        <input
+          type="text"
+          name="academic_year"
+          value="{{ batch.academic_year }}"
+        />
+
+        <label>Department</label>
+        <select name="department">
+          {% for dep in departments %}
+          <option
+            value="{{ dep.id }}"
+            {%
+            if
+            dep.id=""
+            ="batch.department.id"
+            %}selected{%
+            endif
+            %}
+          >
+            {{ dep.name }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <label>Tutor</label>
+        <select name="tutor">
+          {% for t in teachers %}
+          <option
+            value="{{ t.id }}"
+            {%
+            if
+            t.id=""
+            ="batch.tutor.id"
+            %}selected{%
+            endif
+            %}
+          >
+            {{ t.name }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <label>Teachers</label>
+
+        <div class="teacher-box">
+          {% for t in teachers %}
+          <div class="teacher-item">
+            <input
+              type="checkbox"
+              name="teachers"
+              value="{{ t.id }}"
+              id="teacher{{ t.id }}"
+              {%
+              if
+              t
+              in
+              batch.teachers.all
+              %}checked{%
+              endif
+              %}
+            />
+            <label for="teacher{{ t.id }}" class="checkbox-label">
+              {{ t.name }}
+            </label>
+          </div>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="btn">Update Batch</button>
+      </form>
+    </div>
+  </body>
+</html>

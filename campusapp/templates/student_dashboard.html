@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Student Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #e3f2fd, #f9fbff);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .dashboard {
+        width: 100%;
+        max-width: 900px;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+      }
+
+      /* Header */
+      .dashboard-header {
+        background: #1976d2;
+        color: #fff;
+        padding: 25px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .dashboard-header h2 {
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .logout-btn {
+        background: #e53935;
+        color: #fff;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.3s ease;
+      }
+
+      .logout-btn:hover {
+        background: #c62828;
+      }
+
+      /* Content */
+      .dashboard-content {
+        padding: 30px;
+      }
+
+      .welcome {
+        font-size: 18px;
+        margin-bottom: 25px;
+        color: #333;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .info-card {
+        background: #f8fbff;
+        border-left: 5px solid #1976d2;
+        padding: 18px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .info-card h4 {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .info-card p {
+        font-size: 16px;
+        color: #222;
+        font-weight: 500;
+      }
+
+      /* Buttons */
+      .action-buttons {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .action-btn {
+        padding: 12px 18px;
+        background: #1976d2;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
+
+      .action-btn:hover {
+        background: #0d47a1;
+        transform: translateY(-2px);
+      }
+
+      .secondary-btn {
+        background: #455a64;
+      }
+
+      .secondary-btn:hover {
+        background: #263238;
+      }
+
+      /* Footer */
+      .dashboard-footer {
+        text-align: center;
+        padding: 15px;
+        background: #f1f5fb;
+        font-size: 13px;
+        color: #777;
+      }
+      /* Chatbot Floating Icon */
+      .chatbot-icon {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 60px;
+        height: 60px;
+        background: #1976d2;
+        border-radius: 50%;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 999;
+        transition: transform 0.3s ease;
+      }
+
+      .chatbot-icon:hover {
+        transform: scale(1.1);
+      }
+
+      .chatbot-icon span {
+        font-size: 28px;
+        color: white;
+      }
+      /* Chatbot Window */
+      .chatbot-window {
+        position: fixed;
+        bottom: 100px;
+        right: 25px;
+        width: 350px;
+        height: 450px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 1000;
+      }
+
+      /* Chatbot Header */
+      .chatbot-header {
+        background: #1976d2;
+        color: white;
+        padding: 12px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 15px;
+      }
+
+      /* Chatbot Messages */
+      .chatbot-messages {
+        flex: 1;
+        padding: 10px;
+        overflow-y: auto;
+        font-size: 14px;
+      }
+
+      /* Chatbot Input */
+      .chatbot-input {
+        display: flex;
+        border-top: 1px solid #ddd;
+      }
+
+      .chatbot-input input {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        outline: none;
+      }
+
+      .chatbot-input button {
+        background: #1976d2;
+        color: white;
+        border: none;
+        padding: 0 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <!-- Header -->
+      <div class="dashboard-header">
+        <h2>Student Dashboard</h2>
+
+        <div style="display: flex; gap: 15px; align-items: center">
+          <!-- 🔔 Notifications Button -->
+          <a
+            href="{% url 'student_notifications' %}"
+            style="color: white; text-decoration: none; font-size: 18px"
+          >
+            🔔 Notifications
+          </a>
+
+          <!-- Logout Button -->
+          <form action="/teacher_logout/" method="post" style="margin: 0">
+            {% csrf_token %}
+            <button class="logout-btn">Logout</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="dashboard-content">
+        <div class="welcome">Welcome, <b>{{ student.name }}</b> 👋</div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h4>Batch</h4>
+            <p>{{ student.batch.batch_name }}</p>
+          </div>
+
+          <div class="info-card">
+            <h4>Academic Year</h4>
+            <p>{{ student.batch.academic_year }}</p>
+          </div>
+
+          <div class="info-card">
+            <h4>Status</h4>
+            <p>{{ student.status }}</p>
+          </div>
+
+          <div class="info-card">
+            <h4>Tutor</h4>
+            <p>{{ student.batch.tutor.name }}</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <a href="/student_profile/">
+            <button class="action-btn secondary-btn">Profile</button> </a
+          ><a href="/student_attendance/">
+            <button class="action-btn secondary-btn">Attendance</button>
+          </a>
+          <a href="/student_timetable/">
+            <button class="action-btn secondary-btn">Timetable</button>
+          </a>
+
+          <a href="/student_monthly_attendance/">
+            <button class="action-btn secondary-btn">Monthly Attendance</button>
+          </a>
+          <a href="/student_internal_results/">
+            <button class="action-btn secondary-btn">Internal Results</button>
+          </a>
+          <a href="/student_placements/">
+            <button class="action-btn secondary-btn">Placements</button>
+          </a>
+          <a href="/student_activity_points/">
+            <button class="action-btn secondary-btn">Activity Points</button>
+          </a>
+          <a href="/student_leave_list/">
+            <button class="action-btn secondary-btn">Leave</button>
+          </a>
+          <a href="/apply_complaint/">
+            <button class="action-btn secondary-btn">Complaint</button>
+          </a>
+          <a href="/student_fee_list/">
+            <button class="action-btn secondary-btn">Fee List</button>
+          </a>
+        </div>
+      </div>
+      <!-- Chatbot Icon -->
+      <div class="chatbot-icon" onclick="toggleChatbot()">
+        <span>🤖</span>
+      </div>
+
+      <!-- Chatbot Window -->
+      <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+          Campus Chatbot
+          <button
+            onclick="toggleChatbot()"
+            style="
+              background: none;
+              border: none;
+              color: white;
+              font-size: 18px;
+            "
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="chatbot-messages" id="chatbotMessages">
+          <div><b>Bot:</b> Hi! Ask me anything about the campus 😊</div>
+        </div>
+
+        <div class="chatbot-input">
+          <input
+            type="text"
+            id="chatbotInput"
+            placeholder="Type your question..."
+          />
+          <button onclick="sendChat()">Send</button>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="dashboard-footer">© {{ year }} Student Management System</div>
+    </div>
+    <script>
+      function toggleChatbot() {
+        const bot = document.getElementById("chatbotWindow");
+        bot.style.display = bot.style.display === "flex" ? "none" : "flex";
+      }
+
+      function sendChat() {
+        const input = document.getElementById("chatbotInput");
+        const msg = input.value.trim();
+        if (!msg) return;
+
+        const messages = document.getElementById("chatbotMessages");
+
+        messages.innerHTML += `<div><b>You:</b> ${msg}</div>`;
+        input.value = "";
+
+        fetch("/chatbot/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}",
+          },
+          body: JSON.stringify({ message: msg }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            messages.innerHTML += `<div><b>Bot:</b> ${data.response}</div>`;
+            messages.scrollTop = messages.scrollHeight;
+          });
+      }
+    </script>
+  </body>
+</html>

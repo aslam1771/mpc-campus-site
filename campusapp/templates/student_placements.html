@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Placements & Internships</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+
+      body {
+        background: #f4f6fb;
+        padding: 25px;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #1f2937;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: auto;
+      }
+
+      .card {
+        background: #ffffff;
+        padding: 20px 24px;
+        margin-bottom: 20px;
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+      }
+
+      .card h3 {
+        margin-bottom: 10px;
+        color: #111827;
+      }
+
+      .company {
+        color: #4f46e5;
+        font-weight: 600;
+      }
+
+      .info {
+        margin: 6px 0;
+        color: #374151;
+        font-size: 14px;
+      }
+
+      .info b {
+        color: #111827;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .placement {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .internship {
+        background: #e0f2fe;
+        color: #075985;
+      }
+
+      .actions {
+        margin-top: 14px;
+      }
+
+      .apply-btn {
+        display: inline-block;
+        background: #10b981;
+        color: #ffffff;
+        padding: 10px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .apply-btn:hover {
+        background: #059669;
+      }
+
+      .no-data {
+        text-align: center;
+        color: #6b7280;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 15px;
+        }
+
+        .card {
+          padding: 18px;
+        }
+      }
+      .chatbot-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.chatbot-btn:hover {
+  background: #4338ca;
+  transform: scale(1.1);
+}
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <h2>🎓 Placements & Internships</h2>
+
+    <div class="container">
+      {% for p in placements %}
+      <div class="card">
+        <span
+          class="badge {% if p.type == 'Placement' %}placement{% else %}internship{% endif %}"
+        >
+          {{ p.type }}
+        </span>
+
+        <h3>
+          {{ p.title }}
+          <span class="company">– {{ p.company_name }}</span>
+        </h3>
+
+        <p class="info"><b>📍 Location:</b> {{ p.location }}</p>
+        <p class="info"><b>🎯 Eligibility:</b> {{ p.eligibility }}</p>
+        <p class="info"><b>🗓 Last Date:</b> {{ p.last_date }}</p>
+
+        {% if p.description %}
+        <p class="info"><b>ℹ Details:</b> {{ p.description }}</p>
+        {% endif %}
+
+        <div class="actions">
+          {% if p.apply_link %}
+          <a class="apply-btn" href="{{ p.apply_link }}" target="_blank">
+            Apply Now
+          </a>
+          {% else %}
+          <span style="color: #9ca3af; font-size: 13px">
+            Application link not available
+          </span>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <div class="no-data">
+        No active placement or internship opportunities at the moment.
+      </div>
+      {% endfor %}
+    </div>
+    <!-- Resume Builder Chatbot Floating Button -->
+<a href="{% url 'rchatbot' %}" class="chatbot-btn" title="Resume Builder Chatbot">
+  💬
+</a>
+  </body>
+</html>

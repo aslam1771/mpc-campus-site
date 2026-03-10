@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Edit Profile</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI";
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .edit-card {
+        background: white;
+        padding: 35px;
+        width: 420px;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        border-top: 8px solid #e53935;
+      }
+
+      h2 {
+        text-align: center;
+        color: #1e88e5;
+        margin-bottom: 25px;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+      }
+
+      .btn-save {
+        width: 100%;
+        padding: 12px;
+        background: #1e88e5;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+
+      .btn-save:hover {
+        background: #1565c0;
+      }
+
+      .back-btn {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 8px 15px;
+        background: #e53935;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="edit-card">
+      <h2>Edit Profile</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <input type="text" name="name" value="{{ student.name }}" />
+        </div>
+
+        <div class="form-group">
+          <input type="email" name="email" value="{{ student.email }}" />
+        </div>
+
+        <div class="form-group">
+          <input type="text" name="roll_no" value="{{ student.roll_no }}" />
+        </div>
+
+        <div class="form-group">
+          <select name="fee_category">
+            <option
+              value="Merit"
+              {%
+              if
+              student.fee_category=""
+              ="Merit"
+              %}selected{%
+              endif
+              %}
+            >
+              Merit
+            </option>
+
+            <option
+              value="Management"
+              {%
+              if
+              student.fee_category=""
+              ="Management"
+              %}selected{%
+              endif
+              %}
+            >
+              Management
+            </option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-save">Update Profile</button>
+      </form>
+
+      <a href="{% url 'student_profile' %}" class="back-btn">⬅ Back</a>
+    </div>
+  </body>
+</html>

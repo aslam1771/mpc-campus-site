@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Teacher Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(120deg, #e0e7ff, #f8fafc);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .dashboard {
+        background: #ffffff;
+        width: 100%;
+        max-width: 480px;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #1f2937;
+      }
+
+      .info-box {
+        background: #f1f5f9;
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      .info-row {
+        margin-bottom: 10px;
+        font-size: 15px;
+        color: #374151;
+      }
+
+      .info-row b {
+        color: #111827;
+      }
+
+      .status {
+        text-align: center;
+        margin-top: 15px;
+        font-weight: 600;
+      }
+
+      .status.done {
+        color: #16a34a;
+      }
+
+      .status.none {
+        color: #dc2626;
+      }
+
+      .btn {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        padding: 12px;
+        background: #2563eb;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: background 0.3s ease;
+      }
+
+      .btn:hover {
+        background: #1d4ed8;
+      }
+
+      .no-class {
+        text-align: center;
+        font-size: 16px;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="javascript:history.back()"
+      style="
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        background: #0ea5e9;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        z-index: 1000;
+      "
+      onmouseover="
+        this.style.background = '#0284c7';
+        this.style.transform = 'translateX(-4px)';
+      "
+      onmouseout="
+        this.style.background = '#0ea5e9';
+        this.style.transform = 'translateX(0)';
+      "
+    >
+      ← Back
+    </a>
+    <div class="dashboard">
+      <h2>Teacher Dashboard</h2>
+
+      {% if current_class %}
+      <div class="info-box">
+        <div class="info-row"><b>Batch:</b> {{ current_class.batch }}</div>
+        <div class="info-row"><b>Subject:</b> {{ current_class.subject }}</div>
+        <div class="info-row">
+          <b>Period:</b> {{ current_class.period_number }}
+        </div>
+      </div>
+
+      {% if attendance_done %}
+      <div class="status done">✅ Attendance already marked</div>
+      {% else %}
+      <a href="{% url 'mark_attendance' current_class.id %}" class="btn">
+        Mark Attendance
+      </a>
+      {% endif %} {% else %}
+      <div class="no-class">📘 No class scheduled right now</div>
+      {% endif %}
+    </div>
+  </body>
+</html>

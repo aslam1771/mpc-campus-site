@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Chatbot</title>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        /* Animation keyframes from job list page */
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+          from { opacity: 0; transform: scale(0.9); }
+          to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shimmer {
+          0% { background-position: -1000px 0; }
+          100% { background-position: 1000px 0; }
+        }
+
+        @keyframes borderGlow {
+          0%, 100% { border-color: rgba(78, 223, 115, 0.5); box-shadow: 0 0 10px rgba(78, 223, 115, 0.3); }
+          50% { border-color: #4edf73; box-shadow: 0 0 20px #4edf73; }
+        }
+
+        @keyframes gradientShift {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        :root {
+          --accent-color: #4edf73;
+          --accent-secondary: #8b5cf6;
+          --surface-color: #191919;
+          --default-color: #f8f8f8;
+          --heading-color: #ffffff;
+          --contrast-color: #ffffff;
+        }
+
+        /* Body with animated background */
+        body {
+            font-family: "Roboto", system-ui, sans-serif;
+            background: url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YnVzaW5lc3MlMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww") no-repeat center center/cover;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background overlay */
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          background: linear-gradient(45deg, 
+            rgba(0, 0, 0, 0.7) 0%,
+            rgba(78, 223, 115, 0.1) 25%,
+            rgba(0, 0, 0, 0.7) 50%,
+            rgba(139, 92, 246, 0.1) 75%,
+            rgba(0, 0, 0, 0.7) 100%
+          );
+          background-size: 400% 400%;
+          animation: gradientShift 20s ease infinite;
+          z-index: -1;
+        }
+
+        /* Floating elements */
+        body::after {
+          content: "";
+          position: fixed;
+          top: 20%;
+          left: 10%;
+          width: 200px;
+          height: 200px;
+          background: radial-gradient(circle, rgba(78, 223, 115, 0.1) 0%, transparent 70%);
+          border-radius: 50%;
+          animation: float 15s ease-in-out infinite;
+          z-index: -1;
+        }
+
+        .floating-element {
+          position: fixed;
+          bottom: 15%;
+          right: 10%;
+          width: 150px;
+          height: 150px;
+          background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+          border-radius: 50%;
+          animation: float 12s ease-in-out infinite 2s;
+          z-index: -1;
+        }
+
+        /* Back button styling */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--accent-color), rgba(78, 223, 115, 0.8));
+            color: var(--contrast-color);
+            border: none;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: "Roboto", system-ui, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(78, 223, 115, 0.3);
+        }
+
+        /* Main Container */
+        #box {
+            background: rgba(25, 25, 25, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            animation: scaleIn 0.6s ease-out 0.2s both;
+            position: relative;
+            overflow: hidden;
+            transform-origin: center;
+            margin: 40px auto;
+        }
+
+        #box:hover {
+          animation: borderGlow 2s infinite;
+        }
+
+        #box::before {
+          content: "";
+          position: absolute;
+          top: -50px;
+          right: -50px;
+          width: 150px;
+          height: 150px;
+          background: linear-gradient(135deg, var(--accent-color), rgba(78, 223, 115, 0.3));
+          border-radius: 50%;
+          z-index: 0;
+          opacity: 0.1;
+          animation: float 8s ease-in-out infinite;
+        }
+
+        /* Chat Container */
+        #chat {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+            padding-bottom: 10px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        /* Custom scrollbar for chat */
+        #chat::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #chat::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        #chat::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+            border-radius: 10px;
+        }
+
+        #chat::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5ee984, #9b7af9);
+        }
+
+        /* Message Styling */
+        .msg {
+            margin: 12px 0;
+            padding: 14px 18px;
+            border-radius: 18px;
+            max-width: 80%;
+            font-size: 14px;
+            line-height: 1.5;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .msg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .msg:hover::before {
+            left: 100%;
+        }
+
+        .user {
+            background: linear-gradient(135deg, rgba(78, 223, 115, 0.15), rgba(139, 92, 246, 0.1));
+            color: var(--default-color);
+            text-align: right;
+            margin-left: auto;
+            border: 1px solid rgba(78, 223, 115, 0.3);
+        }
+
+        .bot {
+            background: linear-gradient(135deg, rgba(78, 223, 115, 0.2), rgba(78, 223, 115, 0.1));
+            color: var(--default-color);
+            border: 1px solid rgba(78, 223, 115, 0.2);
+        }
+
+        /* Input Area */
+        #input-area {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        #inp {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--default-color);
+            font-size: 14px;
+            font-family: "Roboto", system-ui, sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #inp::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        #inp:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(78, 223, 115, 0.25);
+            background: rgba(78, 223, 115, 0.05);
+            transform: translateY(-2px);
+        }
+
+        #send-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+            color: var(--contrast-color);
+            font-weight: 600;
+            font-family: "Roboto", system-ui, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #send-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        #send-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(78, 223, 115, 0.4);
+        }
+
+        #send-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Download link styling */
+        .msg a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            background: rgba(78, 223, 115, 0.1);
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(78, 223, 115, 0.3);
+        }
+
+        .msg a:hover {
+            background: rgba(78, 223, 115, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(78, 223, 115, 0.3);
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            #box {
+                padding: 25px;
+                margin: 30px auto;
+                max-width: 90%;
+            }
+            
+            .back-button {
+                top: 15px;
+                left: 15px;
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+            
+            .msg {
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+            
+            #inp, #send-btn {
+                padding: 12px 18px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            #box {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            
+            .back-button {
+                top: 10px;
+                left: 10px;
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            
+            .msg {
+                padding: 10px 14px;
+                font-size: 12px;
+                max-width: 85%;
+            }
+            
+            #input-area {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            #inp, #send-btn {
+                padding: 10px 15px;
+                font-size: 12px;
+                border-radius: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating background element -->
+    <div class="floating-element"></div>
+
+    <!-- Back Button -->
+    <button class="back-button" onclick="goBack()">
+        <i class="bi bi-arrow-left"></i> Back
+    </button>
+
+    <div id="box">
+        <div id="chat"></div>
+        <div id="input-area">
+            <input id="inp" placeholder="Type your answer here..." />
+            <button id="send-btn" onclick="send()">
+                <i class="bi bi-send-fill"></i> Send
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const q = [
+            "What is your full name?",
+            "Email address?",
+            "Phone number?",
+            "Highest education?",
+            "College name?",
+            "CGPA?",
+            "Job position applying for?",
+            "Hard skills (leave blank to auto-generate)",
+            "Soft skills (leave blank)",
+            "Co-curricular activities (leave blank)",
+            "Achievements & awards (leave blank)",
+            "Internship details (leave blank)",
+            "Project details (leave blank)",
+            "Languages (leave blank)"
+        ];
+
+        let i = 0;
+        let data = {};
+
+        const keys = [
+            "name", "email", "phone", "education", "college", "cgpa", "job",
+            "hard_skills", "soft_skills", "activities", "awards",
+            "internship", "project", "languages"
+        ];
+
+        const chat = document.getElementById("chat");
+        const inp = document.getElementById("inp");
+
+        // Get CSRF token from meta
+        const csrftoken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        function add(msg, cls) {
+            let d = document.createElement("div");
+            d.className = "msg " + cls;
+            d.innerHTML = msg;
+            chat.appendChild(d);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        add(q[0], "bot");
+
+        function send() {
+            let v = inp.value.trim();
+            if (!v && i < 7) {
+                add("This field is required.", "bot");
+                return;
+            }
+
+            add(v || "—", "user");
+            data[keys[i]] = v;
+            inp.value = "";
+            i++;
+
+            if (i < q.length) {
+                add(q[i], "bot");
+            } else {
+                add("<i class='bi bi-hourglass-split'></i> Generating resume... Please wait", "bot");
+
+                fetch("/rchatbot/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrftoken
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(res => res.json())
+                .then(d => {
+                    add("<i class='bi bi-check-circle-fill'></i> Resume ready!", "bot");
+                    add(`<a href="${d.pdf}" target="_blank"><i class="bi bi-file-earmark-pdf"></i> Download Resume PDF</a>`, "bot");
+                })
+                .catch(err => {
+                    console.error(err);
+                    add("<i class='bi bi-exclamation-triangle-fill'></i> Error generating resume. Please try again.", "bot");
+                });
+            }
+        }
+
+        // Send on Enter key
+        inp.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                send();
+            }
+        });
+
+        // Add animations to form elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Focus effect for input
+            inp.addEventListener('focus', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+            
+            inp.addEventListener('blur', function() {
+                this.style.transform = '';
+            });
+            
+            // Button animation
+            const sendBtn = document.getElementById('send-btn');
+            sendBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            
+            sendBtn.addEventListener('mouseleave', function() {
+                if (document.activeElement !== this) {
+                    this.style.transform = '';
+                }
+            });
+            
+            // Back button animation
+            const backBtn = document.querySelector('.back-button');
+            backBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+            
+            backBtn.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+
+        function goBack() {
+            if (document.referrer && document.referrer !== window.location.href) {
+                window.history.back();
+            } else {
+                window.location.href = "/";
+            }
+        }
+    </script>
+</body>
+</html>
